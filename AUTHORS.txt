@@ -1,0 +1,13 @@
+# This is the official list of authors of Pandai Junior for copyright purposes.
+# This file is distinct from CONTRIBUTORS.txt.
+
+Pandai Education <https://pandai.org>
+Akmal Akhpah <akmal@pandai.org>
+Azrai Zulkifli <azrai@pandai.org>
+Syakila Samsudin <syakila@pandai.org>
+Syuhaila Elias (MOE) <syuhaila.elias@moe-dl.edu.my>
+
+# Pandai Junior is built from fonts by these copyright holders (see OFL.txt).
+
+SIL Global <https://www.sil.org/>
+IBM Corp. <https://www.ibm.com/>

@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Every character in the twelve Pandai Junior faces.">
+<title>Pandai Junior Character Review</title>
+<script>
+// Apply a saved light/dark choice before the first paint.
+try { const t = JSON.parse(localStorage.getItem("pj-review-theme")); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+</script>
+<style>
+/* Page basics */
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+/* Layout: a workbench. Sticky header with the 12 faces; Unicode blocks down the left;
+   the glyph grid fills the middle; a character opens on a handwriting-book page at the right. */
+:root {
+  --paper: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #17202b;
+  --muted: #5b6676;
+  --line: #dde2ea;
+  --accent: #2346a6;
+  --accent-soft: #e6ecfb;
+  --book-line: #7fa7de;
+  --book-margin: #d9474f;
+  --miss: #d9474f;
+  --shadow: 0 10px 40px rgba(23, 32, 43, .16);
+  --ui: "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --cell: 84px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #111419; --surface: #191d24; --ink: #e7ebf1; --muted: #98a2b1; --line: #2a303a;
+    --accent: #8ea8ff; --accent-soft: #232c45; --book-line: #4a6d9e; --book-margin: #ef6d74;
+    --miss: #ff7a80; --shadow: 0 10px 40px rgba(0, 0, 0, .5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #111419; --surface: #191d24; --ink: #e7ebf1; --muted: #98a2b1; --line: #2a303a;
+  --accent: #8ea8ff; --accent-soft: #232c45; --book-line: #4a6d9e; --book-margin: #ef6d74;
+  --miss: #ff7a80; --shadow: 0 10px 40px rgba(0, 0, 0, .5);
+  color-scheme: dark;
+}
+
+
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--ui); font-size: 14px; line-height: 1.45; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+header.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 12px 10px; display: grid; gap: 10px;
+}
+.brand { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.brand h1 { margin: 0; font-family: "PJ bold", var(--ui); font-size: 26px; font-weight: 400; letter-spacing: -.01em; line-height: 1.1; }
+.brand .meta { color: var(--muted); font-size: 13px; }
+.brand .meta a { color: var(--accent); }
+.views { margin-left: auto; display: flex; gap: 4px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 3px; }
+.views a { text-decoration: none; color: var(--muted); padding: 4px 12px; border-radius: 6px; font-weight: 500; font-size: 13px; }
+.views a[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.views + .views { margin-left: 0; }
+.views button { border: 0; background: none; font: inherit; cursor: pointer; color: var(--muted); padding: 4px 10px; border-radius: 6px; font-weight: 500; font-size: 13px; }
+.views button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+
+.faces { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 2px; }
+.fgroup { display: flex; align-items: center; gap: 6px; flex: none; }
+.fgroup > span { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-right: 2px; white-space: nowrap; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 11px; cursor: pointer; white-space: nowrap; font-size: 13px; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+
+.wrap { display: grid; grid-template-columns: 230px minmax(0, 1fr); align-items: start;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 60px; gap: 24px; }
+nav.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--head-h, 110px)); max-height: calc(100vh - var(--head-h, 110px) - 20px); overflow-y: auto; padding-block: 16px; scrollbar-width: thin; }
+nav.rail button { display: flex; width: 100%; justify-content: space-between; gap: 8px; text-align: left; border: 0; background: none; padding: 5px 8px; border-radius: 6px; cursor: pointer; color: var(--muted); font-size: 13px; }
+nav.rail button:hover { background: var(--accent-soft); color: var(--ink); }
+nav.rail button[aria-current="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+nav.rail button .n { font-family: var(--mono); font-size: 11px; opacity: .8; }
+
+main { min-width: 0; padding-top: 16px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 6px; }
+.field { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+.field input[type="search"] { border: 0; outline: 0; background: none; width: 260px; max-width: 52vw; }
+.field select { border: 0; background: none; outline: 0; max-width: 220px; }
+.field label { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.field input[type="range"] { width: 110px; accent-color: var(--accent); }
+#blockSelect { display: none; }
+.summary { color: var(--muted); font-size: 13px; margin: 4px 0 14px; }
+.summary b { color: var(--ink); font-weight: 600; }
+
+section.block { margin-bottom: 26px; content-visibility: auto; contain-intrinsic-size: auto 600px; }
+section.block h2 { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--head-h, 110px)); z-index: 5; margin: 0 0 8px; padding: 8px 0; background: var(--paper);
+  font-size: 13px; font-weight: 600; letter-spacing: .02em; display: flex; gap: 10px; align-items: baseline; text-wrap: balance; }
+section.block h2 .n { font-family: var(--mono); font-weight: 400; color: var(--muted); font-size: 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--cell), 1fr)); gap: 6px; }
+.cell { position: relative; display: grid; grid-template-rows: 1fr auto; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 0; cursor: pointer; height: calc(var(--cell) * 1.18); overflow: hidden; }
+.cell:hover { border-color: var(--accent); }
+.cell[aria-selected="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.cell .g { display: flex; align-items: center; justify-content: center; font-size: calc(var(--cell) * .5); line-height: 1.6; overflow: hidden; white-space: pre; }
+.cell .c { font-family: var(--mono); font-size: 10px; color: var(--muted); padding: 2px 0 4px; text-align: center; }
+.cell .ctl { font-family: var(--mono); font-size: 10px; color: var(--muted); border: 1px dashed var(--line); border-radius: 4px; padding: 2px 4px; line-height: 1.2; }
+.empty { padding: 40px 0; color: var(--muted); }
+
+/* Detail: a page from a handwriting book */
+aside.detail { position: fixed; z-index: 40; top: calc(env(safe-area-inset-top, 0px) + 12px); right: calc(env(safe-area-inset-right, 0px) + 12px); bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  width: min(460px, calc(100vw - 24px)); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; overflow: hidden; }
+.dhead { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.dhead .cp { font-family: var(--mono); font-weight: 500; }
+.dhead .sp { flex: 1; }
+.iconbtn { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 4px 10px; cursor: pointer; font-size: 13px; }
+.iconbtn:hover { border-color: var(--accent); color: var(--accent); }
+.dbody { overflow-y: auto; padding: 14px 16px 18px; display: grid; grid-auto-rows: max-content; align-content: start; gap: 16px; }
+.book { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.book canvas { display: block; width: 100%; }
+.dname { font-size: 16px; font-weight: 600; margin: 0; text-wrap: balance; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 13px; margin: 0; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+.copyrow { display: flex; gap: 8px; flex-wrap: wrap; }
+.copied { color: var(--accent); font-size: 12px; align-self: center; }
+.compare h3, .dbody h3 { margin: 0 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; }
+.cmp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.cmp button { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 2px 4px; cursor: pointer; display: grid; gap: 2px; }
+.cmp button:hover { border-color: var(--accent); }
+.cmp button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.cmp .g { font-size: 34px; line-height: 1.5; height: 52px; display: flex; align-items: center; justify-content: center; white-space: pre; overflow: hidden; }
+.cmp .l { font-size: 10px; color: var(--muted); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cmp .none { font-size: 11px; color: var(--muted); }
+.keys { font-size: 12px; color: var(--muted); }
+kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; }
+
+/* Type test */
+#textView { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 18px 60px; max-width: 1280px; }
+.tcontrols { display: grid; gap: 10px; margin-bottom: 18px; }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+textarea#sample { width: 100%; min-height: 92px; resize: vertical; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-family: "PJ regular", var(--ui); font-size: 18px; line-height: 1.5; }
+.trow { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px; padding: 14px 0; border-top: 1px solid var(--line); }
+.tlabel { font-size: 13px; color: var(--muted); }
+.tlabel b { display: block; color: var(--ink); font-weight: 600; }
+.tlabel .missing { color: var(--miss); font-size: 12px; margin-top: 4px; display: block; }
+.tsample { font-size: var(--tsize, 36px); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+mark.miss { background: none; color: var(--miss); text-decoration: underline wavy var(--miss); text-underline-offset: 4px; font-family: var(--ui); }
+
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); }
+  nav.rail { display: none; }
+  #blockSelect { display: flex; }
+  .field input[type="search"] { width: 100%; max-width: none; }
+  .toolbar > .field:first-child { flex: 1 1 100%; }
+  aside.detail { top: auto; left: calc(env(safe-area-inset-left, 0px) + 8px); right: calc(env(safe-area-inset-right, 0px) + 8px); bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); width: auto; max-height: 82vh; }
+  .trow { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .brand h1 { font-size: 22px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  aside.detail:not([hidden]) { animation: rise .16s ease-out; }
+  @keyframes rise { from { transform: translateY(8px); opacity: .6; } to { transform: none; opacity: 1; } }
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="brand">
+    <h1>Pandai Junior</h1>
+    <span class="meta">Version <span id="ver">1.000</span> · 12 faces · Rumi, Jawi, maths and science · <a href="https://github.com/p-n-ai/font-pandai-junior" target="_blank" rel="noopener">GitHub</a></span>
+    <nav class="views" aria-label="View">
+      <a href="#characters" id="tabChars" aria-current="page">Characters</a>
+      <a href="#text" id="tabText">Type test</a>
+    </nav>
+    <div class="views" id="theme" role="group" aria-label="Colour theme">
+      <button type="button" data-theme-set="auto" title="Follow the system setting">Auto</button>
+      <button type="button" data-theme-set="light">Light</button>
+      <button type="button" data-theme-set="dark">Dark</button>
+    </div>
+  </div>
+  <div class="faces" id="faces" role="toolbar" aria-label="Font face"></div>
+</header>
+
+<div id="charView">
+  <div class="wrap">
+    <nav class="rail" id="rail" aria-label="Unicode blocks"></nav>
+    <main>
+      <div class="toolbar">
+        <div class="field"><span aria-hidden="true">⌕</span><input type="search" id="q" placeholder="Search: é, U+0628, alef, beta, arrow…" aria-label="Search characters"></div>
+        <div class="field" id="blockSelect"><label for="blockSel">Block</label><select id="blockSel"></select></div>
+        <div class="field"><label for="filterSel">Show</label><select id="filterSel"></select></div>
+        <div class="field"><label for="size">Size</label><input type="range" id="size" min="52" max="160" step="4" value="84"></div>
+      </div>
+      <p class="summary" id="summary">Loading characters…</p>
+      <div id="grid"></div>
+    </main>
+  </div>
+</div>
+
+<div id="textView" hidden>
+  <div class="tcontrols">
+    <div class="presets" id="presets"></div>
+    <textarea id="sample" aria-label="Sample text" dir="auto" spellcheck="false"></textarea>
+    <div class="toolbar">
+      <div class="field"><label for="tsize">Size</label><input type="range" id="tsize" min="14" max="120" step="2" value="36"><span class="mono" id="tsizeVal">36px</span></div>
+      <span class="summary" style="margin:0">Characters a face doesn't have are shown <mark class="miss">like this</mark>.</span>
+    </div>
+  </div>
+  <div id="rows"></div>
+</div>
+
+<aside class="detail" id="detail" hidden aria-label="Character details">
+  <div class="dhead">
+    <button class="iconbtn" id="prev" aria-label="Previous character">←</button>
+    <button class="iconbtn" id="next" aria-label="Next character">→</button>
+    <span class="cp" id="dCp"></span>
+    <span class="sp"></span>
+    <button class="iconbtn" id="close" aria-label="Close">Close</button>
+  </div>
+  <div class="dbody">
+    <div class="book"><canvas id="metric" height="300"></canvas></div>
+    <div>
+      <p class="dname" id="dName"></p>
+      <div id="dPills" style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap"></div>
+    </div>
+    <dl class="facts" id="dFacts"></dl>
+    <div class="copyrow">
+      <button class="iconbtn" id="copyChar">Copy character</button>
+      <button class="iconbtn" id="copyCode">Copy U+ code</button>
+      <span class="copied" id="copied" role="status"></span>
+    </div>
+    <div class="compare">
+      <h3>In every face</h3>
+      <div class="cmp" id="cmp"></div>
+    </div>
+    <p class="keys"><kbd>←</kbd> <kbd>→</kbd> move between characters · <kbd>Esc</kbd> closes. Lines: cap height, x-height (dashed), baseline and descender, like a handwriting book. The red lines mark the start and the advance width.</p>
+  </div>
+</aside>
+
+<script src="chars.js"></script>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const hex = (cp) => "U+" + cp.toString(16).toUpperCase().padStart(4, "0");
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("pj-review-" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem("pj-review-" + k, JSON.stringify(v)); } catch {} },
+  };
+
+  // ---------- theme ----------
+  const setTheme = (t) => {
+    if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; else { t = "auto"; delete document.documentElement.dataset.theme; }
+    store.set("theme", t);
+    document.querySelectorAll("#theme button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.themeSet === t));
+  };
+  setTheme(store.get("theme", "auto"));
+  $("#theme").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setTheme(b.dataset.themeSet); });
+
+  let D, faces = [], faceById = {}, sets = {}, info = new Map(), traced, visible = [];
+  const state = { face: store.get("face", "regular"), filter: "all", block: -1, q: "", size: store.get("size", 84), sel: null };
+
+  const PRESETS = [
+    ["Bahasa Melayu", "Saya suka membaca buku cerita di perpustakaan sekolah.\nAli dan Mei Ling pergi ke pasar bersama ibu pada hari Sabtu."],
+    ["Jawi", "ساي سوک ممباچ بوکو چريتا د ڤرڤوستاکاٴن سکوله.\nڠ ڤ چ ݢ ڽ ۏ  ١٢٣ ٤٥٦  بِسْمِ اللّٰهِ"],
+    ["Maths", "□ + 3 = 5   12 × 3 = 36   45 ÷ 5 = 9   8 − 3 = 5\n½ ¼ ¾   5 ≠ 6   3 < 4 ≤ 5   √16 = 4   ∛27 = 3   π ≈ 3.142\n∠ABC = 90°   AB ⊥ CD   △PQR   x ∈ A   A ∪ B   A ∩ B   y ∝ x²"],
+    ["Science", "H₂O   CO₂   N₂ + 3H₂ ⇌ 2NH₃   37 ℃\nλ = 500 nm   Δt   10 Ω   5 µm   η = 80%"],
+    ["Alphabet", "ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\n0123456789"],
+    ["Punctuation", "! \" # $ % & ' ( ) * + , - . / : ; < = > ? @ [ \\ ] ^ _ ` { | } ~\n¡ ¿ « » “ ” ‘ ’ … • ¶ § © ® ° ± × ÷ ← ↑ → ↓"],
+    ["Accents", "à á â ã ä å ā ă ą ç è é ê ë ē ė ę ì í î ï ñ ò ó ô õ ö ø ù ú û ü ý ÿ\nÀ Á Â Ã Ä Å Ā Ç È É Ê Ë Ì Í Î Ï Ñ Ò Ó Ô Õ Ö Ø Ù Ú Û Ü Ý ß æ œ"],
+  ];
+
+  const expand = (ranges) => {
+    const s = new Set();
+    for (const r of ranges) if (Array.isArray(r)) { for (let c = r[0]; c <= r[1]; c++) s.add(c); } else s.add(r);
+    return s;
+  };
+  const fam = (id) => `"PJ ${id}"`;
+  const isPractice = (f) => f.group !== "Pandai Junior";
+
+  function glyphText(cp, cat, faceId) {
+    const ch = String.fromCodePoint(cp);
+    if (cat[0] === "M") return (sets[faceId].has(0x25CC) ? "◌" : " ") + ch;
+    return ch;
+  }
+  function controlLabel(name, cp) {
+    if (cp === 0x20) return "SP";
+    if (!name) return hex(cp).slice(2);
+    return name.split(/[\s-]+/).filter(Boolean).map((w) => w[0]).join("").slice(0, 5);
+  }
+  const invisible = (cat) => cat === "Zs" || cat === "Zl" || cat === "Zp" || cat === "Cf" || cat === "Cc";
+
+  // ---------- face chips ----------
+  function renderFaces() {
+    const groups = [...new Set(faces.map((f) => f.group))];
+    $("#faces").innerHTML = groups.map((g) => `<div class="fgroup"><span>${esc(g)}</span>${faces.filter((f) => f.group === g)
+      .map((f) => `<button class="chip" data-face="${f.id}" aria-pressed="${f.id === state.face}">${esc(f.label)}</button>`).join("")}</div>`).join("");
+  }
+  $("#faces").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-face]");
+    if (!b) return;
+    setFace(b.dataset.face);
+  });
+  function setFace(id) {
+    if (!faceById[id] || id === state.face) return;
+    state.face = id; store.set("face", id);
+    document.querySelectorAll("#faces .chip").forEach((c) => c.setAttribute("aria-pressed", c.dataset.face === id));
+    fillFilter();
+    renderGrid();
+    if (state.sel !== null) {
+      if (!sets[id].has(state.sel)) closeDetail(); else openDetail(state.sel);
+    }
+  }
+
+  // ---------- filters ----------
+  function fillFilter() {
+    const f = faceById[state.face];
+    const opts = isPractice(f)
+      ? [["all", "All characters"], ["traced", "Hand-traced (A–Z, a–z, 0–9)"], ["converted", "Converted from solid shapes"]]
+      : [["all", "All characters"]];
+    if (!opts.some((o) => o[0] === state.filter)) state.filter = "all";
+    $("#filterSel").closest(".field").hidden = opts.length < 2;
+    $("#filterSel").innerHTML = opts.map(([v, l]) => `<option value="${v}"${v === state.filter ? " selected" : ""}>${l}</option>`).join("");
+  }
+  function passes(cp, nameLc, blockLc, q) {
+    switch (state.filter) {
+      case "traced": if (!traced.has(cp)) return false; break;
+      case "converted": if (traced.has(cp)) return false; break;
+    }
+    if (!q) return true;
+    if (q.kind === "char") return q.cps.has(cp);
+    if (q.kind === "hex") return cp === q.cp || nameLc.includes(q.text);
+    return nameLc.includes(q.text) || blockLc.includes(q.text);
+  }
+  function parseQuery(raw) {
+    const t = raw.trim();
+    if (!t) return null;
+    const m = t.match(/^(?:u\+|0x)?([0-9a-f]{2,6})$/i);
+    if (m && /^(u\+|0x)/i.test(t)) return { kind: "hex", cp: parseInt(m[1], 16), text: "\u0000" };
+    const cps = [...t].map((c) => c.codePointAt(0));
+    if (cps.length <= 3 && cps.some((c) => c > 0x7f || cps.length === 1)) return { kind: "char", cps: new Set(cps) };
+    if (m && t.length >= 4) return { kind: "hex", cp: parseInt(m[1], 16), text: t.toLowerCase() };
+    return { kind: "text", text: t.toLowerCase() };
+  }
+
+  // ---------- grid ----------
+  function renderGrid() {
+    const face = faceById[state.face];
+    const set = sets[state.face];
+    const q = parseQuery(state.q);
+    const perBlock = new Map();
+    const blockCounts = new Map();
+    visible = [];
+    for (const c of D.chars) {
+      const [cp, name, b] = c;
+      if (!set.has(cp)) continue;
+      const nameLc = name.toLowerCase(), blockLc = D.blocks[b].toLowerCase();
+      if (!passes(cp, nameLc, blockLc, q)) continue;
+      blockCounts.set(b, (blockCounts.get(b) || 0) + 1);
+      if (state.block !== -1 && b !== state.block) continue;
+      if (!perBlock.has(b)) perBlock.set(b, []);
+      perBlock.get(b).push(c);
+      visible.push(cp);
+    }
+    // rail + select
+    const totalShown = [...blockCounts.values()].reduce((a, n) => a + n, 0);
+    const blocksHere = [...blockCounts.keys()].sort((a, b) => a - b);
+    $("#rail").innerHTML = `<button data-block="-1" aria-current="${state.block === -1}"><span>All blocks</span><span class="n">${totalShown}</span></button>` +
+      blocksHere.map((b) => `<button data-block="${b}" aria-current="${state.block === b}"><span>${esc(D.blocks[b])}</span><span class="n">${blockCounts.get(b)}</span></button>`).join("");
+    $("#blockSel").innerHTML = `<option value="-1">All blocks (${totalShown})</option>` +
+      blocksHere.map((b) => `<option value="${b}"${state.block === b ? " selected" : ""}>${esc(D.blocks[b])} (${blockCounts.get(b)})</option>`).join("");
+    if (state.block !== -1 && !blockCounts.has(state.block)) { state.block = -1; return renderGrid(); }
+
+    // summary
+    const tracedHere = [...set].filter((c) => traced.has(c)).length;
+    let sum = `<b>${visible.length.toLocaleString()}</b> shown · ${face.count.toLocaleString()} characters in ${esc(face.group === "Pandai Junior" ? "Pandai Junior " + face.label : "Pandai Junior " + face.label)}`;
+    if (isPractice(face)) sum += ` · ${tracedHere} hand-traced, ${face.count - tracedHere} converted`;
+    $("#summary").innerHTML = sum;
+
+    if (!visible.length) { $("#grid").innerHTML = `<p class="empty">No characters match “${esc(state.q)}” in this face. Try a name such as “alef” or a code such as U+0628.</p>`; return; }
+    const ff = fam(state.face);
+    let html = "";
+    for (const [b, list] of perBlock) {
+      html += `<section class="block" aria-label="${esc(D.blocks[b])}"><h2>${esc(D.blocks[b])}<span class="n">${list.length}</span></h2><div class="grid" style="font-family:${esc(ff)}">`;
+      for (const [cp, name, , cat] of list) {
+        const inner = invisible(cat)
+          ? `<span class="ctl">${esc(controlLabel(name, cp))}</span>`
+          : esc(glyphText(cp, cat, state.face));
+        html += `<button class="cell" data-cp="${cp}" title="${esc(name || hex(cp))}"${state.sel === cp ? ' aria-selected="true"' : ""}><span class="g">${inner}</span><span class="c">${hex(cp).slice(2)}</span></button>`;
+      }
+      html += "</div></section>";
+    }
+    $("#grid").innerHTML = html;
+  }
+  $("#grid").addEventListener("click", (e) => {
+    const b = e.target.closest(".cell");
+    if (b) openDetail(+b.dataset.cp);
+  });
+  $("#rail").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-block]");
+    if (!b) return;
+    state.block = +b.dataset.block; renderGrid(); window.scrollTo({ top: 0 });
+  });
+  $("#blockSel").addEventListener("change", (e) => { state.block = +e.target.value; renderGrid(); });
+  $("#filterSel").addEventListener("change", (e) => { state.filter = e.target.value; renderGrid(); });
+  let qTimer;
+  $("#q").addEventListener("input", (e) => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.q = e.target.value; renderGrid(); }, 120); });
+  $("#size").value = state.size;
+  document.documentElement.style.setProperty("--cell", state.size + "px");
+  $("#size").addEventListener("input", (e) => {
+    state.size = +e.target.value; store.set("size", state.size);
+    document.documentElement.style.setProperty("--cell", state.size + "px");
+  });
+
+  // ---------- detail ----------
+  function token(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  async function drawMetrics(cp) {
+    const f = faceById[state.face];
+    const c = info.get(cp);
+    const canvas = $("#metric");
+    const W = canvas.parentElement.clientWidth || 420;
+    const S = Math.min(230, W * 0.5);
+    const sc = S / f.upm, padT = 18, padB = 18;
+    const H = Math.round((f.asc - f.desc) * sc) + padT + padB;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); canvas.style.height = H + "px";
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    const text = invisible(c[3]) ? "" : glyphText(cp, c[3], state.face);
+    const font = `${S}px ${fam(state.face)}`;
+    try { await document.fonts.load(font, text || "a"); } catch {}
+    if (state.sel !== cp) return;
+    ctx.font = font;
+    const base = padT + f.asc * sc;
+    const lineC = token("--book-line"), redC = token("--book-margin"), ink = token("--ink"), muted = token("--muted");
+    const hline = (y, dashed, wdt) => { ctx.beginPath(); ctx.setLineDash(dashed ? [6, 5] : []); ctx.lineWidth = wdt; ctx.strokeStyle = lineC; ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); };
+    hline(base - f.cap * sc, false, 1);
+    hline(base - f.xh * sc, true, 1);
+    hline(base, false, 2);
+    hline(base - f.desc * sc, false, 1);
+    ctx.setLineDash([]);
+    const adv = text ? ctx.measureText(text).width : 0;
+    const markAdv = c[3][0] === "M" ? 0 : adv;
+    const x0 = Math.max(10, (W - markAdv) / 2);
+    ctx.strokeStyle = redC; ctx.lineWidth = 1;
+    for (const x of markAdv ? [x0, x0 + markAdv] : [x0]) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    ctx.fillStyle = ink;
+    ctx.textBaseline = "alphabetic";
+    if (text) ctx.fillText(text, c[3][0] === "M" ? x0 - adv / 2 : x0, base);
+    else { ctx.font = `13px ${token("--mono") || "monospace"}`; ctx.fillStyle = muted; ctx.fillText("(invisible character)", 12, base - 6); }
+    ctx.font = `10px ${token("--mono") || "monospace"}`; ctx.fillStyle = muted;
+    const lab = (t, y) => ctx.fillText(t, 6, y - 3);
+    lab("cap " + f.cap, base - f.cap * sc); lab("x " + f.xh, base - f.xh * sc); lab("baseline", base); lab("desc " + f.desc, base - f.desc * sc);
+    const units = Math.round((markAdv / S) * f.upm);
+    $("#advance").textContent = c[3][0] === "M" ? "0 (combining mark)" : units + " units";
+  }
+
+  function openDetail(cp) {
+    const c = info.get(cp);
+    if (!c) return;
+    state.sel = cp;
+    document.querySelectorAll('.cell[aria-selected="true"]').forEach((el) => el.removeAttribute("aria-selected"));
+    const cell = document.querySelector(`.cell[data-cp="${cp}"]`);
+    if (cell) { cell.setAttribute("aria-selected", "true"); cell.scrollIntoView({ block: "nearest" }); }
+    const [, name, b, cat] = c;
+    const face = faceById[state.face];
+    $("#dCp").textContent = hex(cp);
+    $("#dName").textContent = name ? name.toLowerCase().replace(/^./, (m) => m.toUpperCase()) : "Unnamed character";
+    const pills = [];
+    if (isPractice(face)) pills.push(`<span class="pill">${traced.has(cp) ? "Hand-traced" : "Converted from solid shape"}</span>`);
+    $("#dPills").innerHTML = pills.join("");
+    const ch = String.fromCodePoint(cp);
+    $("#dFacts").innerHTML =
+      `<dt>Character</dt><dd style="font-family:${esc(fam(state.face))};font-size:20px;line-height:1.2">${invisible(cat) ? "—" : esc(glyphText(cp, cat, state.face))}</dd>` +
+      `<dt>Code</dt><dd class="mono">${hex(cp)} · &amp;#x${cp.toString(16).toUpperCase()};</dd>` +
+      `<dt>Block</dt><dd>${esc(D.blocks[b])}</dd>` +
+      `<dt>Category</dt><dd>${esc(CAT[cat] || cat)}</dd>` +
+      `<dt>Face</dt><dd>Pandai Junior ${esc(face.label)}</dd>` +
+      `<dt>Advance</dt><dd class="mono" id="advance">…</dd>`;
+    $("#cmp").innerHTML = faces.map((f) => {
+      const has = sets[f.id].has(cp);
+      const g = has ? (invisible(cat) ? `<span class="ctl">${esc(controlLabel(name, cp))}</span>` : esc(glyphText(cp, cat, f.id))) : '<span class="none">Not in face</span>';
+      return `<button data-face="${f.id}" aria-pressed="${f.id === state.face}"${has ? "" : " disabled"} title="Pandai Junior ${esc(f.label)}"><span class="g" style="font-family:${esc(fam(f.id))}">${g}</span><span class="l">${esc(f.label)}</span></button>`;
+    }).join("");
+    $("#copied").textContent = "";
+    $("#detail").hidden = false;
+    drawMetrics(cp);
+  }
+  function closeDetail() {
+    state.sel = null;
+    $("#detail").hidden = true;
+    document.querySelectorAll('.cell[aria-selected="true"]').forEach((el) => el.removeAttribute("aria-selected"));
+  }
+  function step(d) {
+    if (state.sel === null || !visible.length) return;
+    let i = visible.indexOf(state.sel);
+    i = i === -1 ? 0 : Math.min(visible.length - 1, Math.max(0, i + d));
+    openDetail(visible[i]);
+  }
+  $("#prev").addEventListener("click", () => step(-1));
+  $("#next").addEventListener("click", () => step(1));
+  $("#close").addEventListener("click", closeDetail);
+  $("#cmp").addEventListener("click", (e) => { const b = e.target.closest("[data-face]"); if (b && !b.disabled) setFace(b.dataset.face); });
+  async function copy(text, label) {
+    try { await navigator.clipboard.writeText(text); $("#copied").textContent = label + " copied"; }
+    catch { $("#copied").textContent = text + " (select and copy)"; }
+  }
+  $("#copyChar").addEventListener("click", () => state.sel !== null && copy(String.fromCodePoint(state.sel), "Character"));
+  $("#copyCode").addEventListener("click", () => state.sel !== null && copy(hex(state.sel), "Code"));
+  document.addEventListener("keydown", (e) => {
+    if ($("#detail").hidden || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "")) return;
+    if (e.key === "ArrowRight") { step(1); e.preventDefault(); }
+    else if (e.key === "ArrowLeft") { step(-1); e.preventDefault(); }
+    else if (e.key === "Escape") closeDetail();
+  });
+  const redraw = () => { if (state.sel !== null) drawMetrics(state.sel); };
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", redraw);
+  new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  window.addEventListener("resize", () => { measureHead(); redraw(); });
+
+  const CAT = { Lu: "Uppercase letter", Ll: "Lowercase letter", Lt: "Titlecase letter", Lm: "Modifier letter", Lo: "Letter", Mn: "Combining mark", Me: "Enclosing mark", Mc: "Spacing mark",
+    Nd: "Digit", Nl: "Letter number", No: "Other number", Pc: "Connector punctuation", Pd: "Dash", Ps: "Opening punctuation", Pe: "Closing punctuation", Pi: "Opening quote", Pf: "Closing quote",
+    Po: "Punctuation", Sm: "Maths symbol", Sc: "Currency symbol", Sk: "Modifier symbol", So: "Symbol", Zs: "Space", Zl: "Line separator", Zp: "Paragraph separator", Cc: "Control", Cf: "Format character",
+    Co: "Private use", Cn: "Newer Unicode character" };
+
+  // ---------- type test ----------
+  let sample = store.get("sample", PRESETS[0][1]);
+  function renderPresets() {
+    $("#presets").innerHTML = PRESETS.map(([l], i) => `<button class="chip" data-preset="${i}" aria-pressed="false">${esc(l)}</button>`).join("");
+  }
+  $("#presets").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-preset]");
+    if (!b) return;
+    sample = PRESETS[+b.dataset.preset][1]; $("#sample").value = sample; store.set("sample", sample); renderRows();
+  });
+  function renderRows() {
+    document.querySelectorAll("#presets .chip").forEach((c) => c.setAttribute("aria-pressed", PRESETS[+c.dataset.preset][1] === sample));
+    $("#rows").innerHTML = faces.map((f) => {
+      const set = sets[f.id];
+      let out = "", run = "", missing = 0;
+      for (const ch of sample) {
+        const cp = ch.codePointAt(0);
+        const ok = cp < 0x20 || set.has(cp) || cp === 0x200C || cp === 0x200D;
+        if (ok) { run += ch; continue; }
+        missing++;
+        out += esc(run); run = "";
+        out += `<mark class="miss">${esc(ch)}</mark>`;
+      }
+      out += esc(run);
+      return `<div class="trow"><div class="tlabel"><b>${esc(f.label)}</b>${esc(f.group)}${missing ? `<span class="missing">${missing} not in this face</span>` : ""}</div><div class="tsample" dir="auto" style="font-family:${esc(fam(f.id))}, var(--ui)">${out}</div></div>`;
+    }).join("");
+  }
+  $("#sample").addEventListener("input", (e) => { sample = e.target.value; store.set("sample", sample); renderRows(); });
+  $("#tsize").addEventListener("input", (e) => { $("#rows").style.setProperty("--tsize", e.target.value + "px"); $("#tsizeVal").textContent = e.target.value + "px"; });
+
+  // ---------- views ----------
+  function route() {
+    const text = location.hash === "#text";
+    $("#charView").hidden = text; $("#textView").hidden = !text;
+    $("#tabChars").setAttribute("aria-current", text ? "false" : "page");
+    $("#tabText").setAttribute("aria-current", text ? "page" : "false");
+    if (text) { closeDetail(); renderRows(); }
+    measureHead();
+  }
+  function measureHead() { document.documentElement.style.setProperty("--head-h", $("#top").offsetHeight + "px"); }
+  window.addEventListener("hashchange", route);
+
+  // ---------- load ----------
+  const loadData = window.PANDAI_JUNIOR_CHARS
+    ? Promise.resolve(window.PANDAI_JUNIOR_CHARS)
+    : fetch("chars.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  loadData.then((data) => {
+    D = data; faces = D.faces;
+    for (const f of faces) {
+      faceById[f.id] = f; sets[f.id] = expand(f.chars);
+      try { document.fonts.add(new FontFace(`PJ ${f.id}`, `url("${f.file}") format("woff2")`, { display: "block" })); } catch {}
+    }
+    for (const c of D.chars) info.set(c[0], c);
+    traced = expand(D.traced);
+    if (!faceById[state.face]) state.face = "regular";
+    $("#ver").textContent = D.version;
+    renderFaces(); fillFilter(); renderPresets();
+    $("#sample").value = sample;
+    renderGrid(); route();
+  }).catch((err) => {
+    $("#summary").textContent = "The character list didn't load (" + err.message + "). Reload the page to try again.";
+  });
+  measureHead();
+})();
+</script>
+</body>
+</html>

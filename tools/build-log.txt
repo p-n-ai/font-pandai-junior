@@ -1,0 +1,90 @@
+Building Light (from Thin)
+  [Light] accented e rebuilt on new e: 27; left as is: eogonek, uni0229, uni1E1D
+  [Light] accented letters rebuilt on Pandai's own letters: L 1, a 29, b 3, d 6, e 3, f 1, g 7, i 16, j 2, l 7, p 2, t 8, u 31, v 2, y 10, z 6; joined accents refitted: 15; left as is: eogonek
+  [Light] barred letters rebuilt on Pandai's own letters: dcroat, tbar, uni0180, uni01E5.SngBowl; left as is: uni024F, uni0289
+  [Light] added 50 characters
+Building Regular (from Regular)
+  [Regular] accented e rebuilt on new e: 26; left as is: eogonek, eogonek.RetroHook, uni0229, uni1E1D
+  [Regular] accented letters rebuilt on Pandai's own letters: a 29, b 3, d 6, e 4, f 1, g 7, i 16, j 2, l 7, p 2, t 8, u 31, v 2, w 7, y 10, z 6; joined accents refitted: 16; left as is: none
+  [Regular] barred letters rebuilt on Pandai's own letters: dcroat, tbar, uni0180, uni01E5.SngBowl, uni024F; left as is: uni0289
+  [Regular] added 50 characters
+Building Medium (from Medium)
+  [Medium] accented e rebuilt on new e: 26; left as is: eogonek, eogonek.RetroHook, uni0229, uni1E1D
+  [Medium] accented letters rebuilt on Pandai's own letters: a 29, b 3, d 6, e 4, f 1, g 7, i 16, j 2, l 7, p 2, s 10, t 8, u 31, v 2, y 10, z 6; joined accents refitted: 17; left as is: none
+  [Medium] barred letters rebuilt on Pandai's own letters: dcroat, tbar, uni0180, uni01E5.SngBowl, uni024F; left as is: uni0289
+  [Medium] added 50 characters
+Building SemiBold (from SemiBold)
+  [SemiBold] accented e rebuilt on new e: 26; left as is: eogonek, eogonek.RetroHook, uni0229, uni1E1D
+  [SemiBold] accented letters rebuilt on Pandai's own letters: a 29, b 3, d 6, e 4, f 1, g 7, i 16, j 2, l 7, p 2, t 8, u 31, v 2, y 10; joined accents refitted: 16; left as is: none
+  [SemiBold] barred letters rebuilt on Pandai's own letters: dcroat, tbar, uni0180, uni01E5.SngBowl, uni024F; left as is: uni0289
+  [SemiBold] added 50 characters
+Building Bold (from Bold)
+  [Bold] accented e rebuilt on new e: 26; left as is: eogonek, eogonek.RetroHook, uni0229, uni1E1D
+  [Bold] accented letters rebuilt on Pandai's own letters: a 29, b 3, d 6, e 4, f 1, g 7, j 2, l 7, p 2, t 8, u 31, v 2, y 10, z 6; joined accents refitted: 14; left as is: none
+  [Bold] barred letters rebuilt on Pandai's own letters: dcroat, tbar, uni0180, uni01E5.SngBowl, uni024F; left as is: uni0289
+  [Bold] added 50 characters
+Building Italic (from Italic)
+  [Italic] accented e rebuilt on new e: 26; left as is: eogonek, eogonek.RetroHook, uni0229, uni1E1D
+  [Italic] accented letters rebuilt on Pandai's own letters: a 29, b 3, d 6, e 4, f 1, g 7, h 8, i 16, j 2, l 7, m 3, n 9, p 2, r 9, s 10, t 8, u 31, v 2, w 7, y 10; joined accents refitted: 18; left as is: none
+  [Italic] barred letters rebuilt on Pandai's own letters: dcroat, tbar, uni0180, uni01E5.SngBowl, uni024F; left as is: uni0289
+  [Italic] added 50 characters
+Building MediumItalic (from MediumItalic)
+  [MediumItalic] accented e rebuilt on new e: 26; left as is: eogonek, eogonek.RetroHook, uni0229, uni1E1D
+  [MediumItalic] accented letters rebuilt on Pandai's own letters: a 29, b 3, d 6, e 4, f 1, g 7, h 8, i 16, j 2, l 7, m 3, n 9, p 2, r 9, t 8, u 31, w 7, y 10; joined accents refitted: 17; left as is: none
+  [MediumItalic] barred letters rebuilt on Pandai's own letters: dcroat, tbar, uni0180, uni01E5.SngBowl, uni024F; left as is: uni0289
+  [MediumItalic] added 50 characters
+Building SemiBoldItalic (from SemiBoldItalic)
+  [SemiBoldItalic] accented e rebuilt on new e: 26; left as is: eogonek, eogonek.RetroHook, uni0229, uni1E1D
+  [SemiBoldItalic] accented letters rebuilt on Pandai's own letters: a 29, b 3, d 6, e 4, f 1, g 7, h 8, j 2, l 7, m 3, n 9, p 2, r 9, t 8, u 31, v 2, w 7, y 10, z 6; joined accents refitted: 15; left as is: none
+  [SemiBoldItalic] barred letters rebuilt on Pandai's own letters: dcroat, tbar, uni0180, uni01E5.SngBowl, uni024F; left as is: uni0289
+  [SemiBoldItalic] added 50 characters
+Building BoldItalic (from BoldItalic)
+  [BoldItalic] accented e rebuilt on new e: 26; left as is: eogonek, eogonek.RetroHook, uni0229, uni1E1D
+  [BoldItalic] accented letters rebuilt on Pandai's own letters: a 29, b 3, d 6, e 4, f 1, g 7, h 8, j 2, l 7, m 3, n 9, p 2, t 8, u 31, w 7, y 10; joined accents refitted: 15; left as is: none
+  [BoldItalic] barred letters rebuilt on Pandai's own letters: dcroat, tbar, uni0180, uni01E5.SngBowl, uni024F; left as is: uni0289
+  [BoldItalic] added 50 characters
+Building LightItalic (slanted from Light)
+Adding Jawi
+  [Jawi Light] rounded the stroke ends of 305 glyphs, kept 123 joins flat
+  [Light] added Jawi: 1301 glyphs
+  [LightItalic] added Jawi: 1301 glyphs
+  [Jawi Medium] rounded the stroke ends of 319 glyphs, kept 134 joins flat
+  [Regular] added Jawi: 1296 glyphs
+  [Italic] added Jawi: 1296 glyphs
+  [Jawi SemiBold] rounded the stroke ends of 319 glyphs, kept 134 joins flat
+  [Medium] added Jawi: 1296 glyphs
+  [MediumItalic] added Jawi: 1296 glyphs
+  [Jawi Bold] rounded the stroke ends of 319 glyphs, kept 134 joins flat
+  [SemiBold] added Jawi: 1296 glyphs
+  [SemiBoldItalic] added Jawi: 1296 glyphs
+  [Jawi Bold] rounded the stroke ends of 319 glyphs, kept 134 joins flat
+  [Bold] added Jawi: 1296 glyphs (+20 per side)
+  [BoldItalic] added Jawi: 1296 glyphs (+20 per side)
+  [Light] turned 2133 glyphs round to run clockwise
+  hinted PandaiJunior-Light.ttf
+  [LightItalic] turned 2133 glyphs round to run clockwise
+  hinted PandaiJunior-LightItalic.ttf
+  [Regular] turned 2156 glyphs round to run clockwise
+  hinted PandaiJunior-Regular.ttf
+  [Italic] turned 2122 glyphs round to run clockwise
+  hinted PandaiJunior-Italic.ttf
+  [Medium] turned 2153 glyphs round to run clockwise
+  hinted PandaiJunior-Medium.ttf
+  [MediumItalic] turned 2134 glyphs round to run clockwise
+  hinted PandaiJunior-MediumItalic.ttf
+  [SemiBold] turned 2170 glyphs round to run clockwise
+  hinted PandaiJunior-SemiBold.ttf
+  [SemiBoldItalic] turned 2141 glyphs round to run clockwise
+  hinted PandaiJunior-SemiBoldItalic.ttf
+  [Bold] turned 2178 glyphs round to run clockwise
+  hinted PandaiJunior-Bold.ttf
+  [BoldItalic] turned 2158 glyphs round to run clockwise
+  hinted PandaiJunior-BoldItalic.ttf
+  [dashed] converted 121 solid glyphs, rebuilt 76 accented letters and 9 other letters/figures from traced parts
+  [PandaiJuniorDashed] turned 63 glyphs round to run clockwise
+  added Pandai Junior Dashed (338 characters, from PandaiJunior-AllStyles-dotted.ttc)
+  [outline] converted 118 solid glyphs, rebuilt 76 accented letters and 12 other letters/figures from traced parts
+  [PandaiJuniorOutline] turned 63 glyphs round to run clockwise
+  added Pandai Junior Outline (338 characters, from PandaiJunior-AllStyles-dotted.ttc)
+  wrote PandaiJunior-AllStyles.ttc (12 styles)
+  wrote documentation/review/chars.js (3386 characters)

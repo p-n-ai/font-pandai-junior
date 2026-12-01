@@ -1,0 +1,31 @@
+{
+  "id": "pandai-junior",
+  "family": "Pandai Junior",
+  "subsets": [
+    "latin",
+    "latin-ext",
+    "greek",
+    "cyrillic",
+    "arabic"
+  ],
+  "weights": [
+    300,
+    400,
+    500,
+    600,
+    700
+  ],
+  "styles": [
+    "normal",
+    "italic"
+  ],
+  "defSubset": "latin",
+  "variable": false,
+  "lastModified": "2026-12-01",
+  "category": "sans-serif",
+  "license": "OFL-1.1",
+  "source": "https://github.com/p-n-ai/font-pandai-junior",
+  "version": "1.0.0",
+  "type": "other",
+  "npmPackage": "pandai-junior"
+}

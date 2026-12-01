@@ -1,0 +1,25 @@
+# The starting fonts the build reads. They are not part of this repository.
+/source/
+
+# Release ZIPs from tools/make_release_zip.sh. Attach them to the GitHub release.
+/dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node and npm
+node_modules/
+*.tgz
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+*~
+.idea/
+.vscode/
+
+# Local Claude Code settings
+.claude/settings.local.json

@@ -1,0 +1,110 @@
+FONTLOG for Pandai Junior
+=========================
+
+This file records the history of the Pandai Junior font family. Keep it with
+the fonts and with any modified versions of them.
+
+
+Basic font information
+----------------------
+
+Pandai Junior is a clear, easy-to-read typeface for Malaysian school children,
+for both Rumi and Jawi, made by Pandai Education (https://pandai.org).
+
+The family has five weights, each with an italic:
+
+    Light (300)      Light Italic
+    Regular (400)    Italic
+    Medium (500)     Medium Italic
+    SemiBold (600)   SemiBold Italic
+    Bold (700)       Bold Italic
+
+Two handwriting-practice fonts, Pandai Junior Dashed and Pandai Junior
+Outline, are distributed with the family.
+
+Letter shapes are chosen for beginning readers: single-storey a and g;
+I, l and 1 are clearly different; q has a tail so it is not a mirrored p.
+
+Licence: SIL Open Font License, Version 1.1. See OFL.txt for the licence text
+and the copyright notices that must stay with the fonts.
+
+
+ChangeLog
+---------
+
+1 Dec 2026 (Pandai Education) Pandai Junior version 1.000
+- First release.
+- Pandai's own lowercase e, also used for the accented forms
+  é è ê ë ē ě ĕ ė ẹ ẻ ẽ ế ề ể ễ ệ and others.
+- Light weight (300) and Light Italic.
+- Added characters for school maths, science and worksheets:
+    ∈ ∉ ∪ ∩ ∝ ∠ ⊥ ∇ ∀ ∛ ∶ ⇌ ℃ □ ■ △ ● ★ ☆ ✔ ✘
+- Completed the Greek alphabet:
+    Α Β Ε Ζ Η Ι Κ Λ Μ Ν Ο Ρ Σ Τ Υ Φ Χ
+    ε ζ η ι κ ν ξ ο ς τ υ ψ
+- Added Jawi (Arabic script), including the Jawi letters ڠ ڤ چ ݢ ڽ ۏ, the
+  vowel marks used in Pendidikan Islam, Arabic punctuation and digits.
+  Based on a typeface by IBM Corp., scaled so alef matches the height of l
+  and matched to each weight's stroke (Light <- Light, Regular <- Medium,
+  Medium <- SemiBold, SemiBold <- Bold, Bold <- Bold made slightly heavier).
+  Jawi stays upright in the italic styles.
+- Added two handwriting-practice fonts made by Pandai: Pandai Junior Dashed
+  (dashed centre-line letters for tracing) and Pandai Junior Outline (hollow
+  letters with stroke-order guides). Every character is in the practice
+  style: accents, accented lowercase letters (built from the traced letters
+  and accents), punctuation, symbols and special letters were converted from
+  solid shapes. In Dashed, every stroke of every character is one thin
+  dashed centre line and dots are small round dots, like the traced
+  letters; in Outline, accents sit clear of the capitals.
+- Jawi letters have round stroke ends, round dots and rounded outer bends,
+  like the Latin letters, in place of the flat cuts and sharp corners of the
+  original design. The edges where letters join are unchanged.
+- Pandai Junior Outline: every character has the dashed guide line inside
+  it, including accents, punctuation, symbols and dots.
+- All twelve fonts: every contour runs clockwise, so accents are drawn at
+  the same weight as their letters on screen (macOS, Chrome). Shapes are
+  unchanged.
+- Accented letters use the same letter shapes as Basic Latin. The letters
+  Pandai drew itself (a b d e g p t y, and smaller changes to f l u w and
+  some italics) are also used inside à á â ã ä å ā ă ą, ý ÿ ŷ, ĝ ğ ġ ģ,
+  ù ú û ü ų ư, ď ť ţ ț, ę ȩ and the rest of Latin-1 Supplement, Latin
+  Extended-A, Latin Extended-B and Latin Extended Additional, and in the
+  barred letters đ ŧ ǥ ɏ ƀ.
+- All styles in one installable collection: PandaiJunior-AllStyles.ttc.
+- Hinted with ttfautohint for clearer small text on Windows.
+- Web fonts (WOFF2): complete fonts plus a smaller school subset, with CSS.
+  web/pandai-junior-text.css has the ten text styles without the practice
+  fonts.
+
+
+Acknowledgements
+----------------
+
+N: Pandai Education
+E: akmal@pandai.org
+W: https://pandai.org
+D: Design and production
+
+N: Akmal Akhpah
+E: akmal@pandai.org
+D: Author
+
+N: Azrai Zulkifli
+E: azrai@pandai.org
+D: Author
+
+N: Syakila Samsudin
+E: syakila@pandai.org
+D: Author
+
+N: Syuhaila Elias (MOE)
+E: syuhaila.elias@moe-dl.edu.my
+D: Author
+
+N: SIL Global
+W: https://www.sil.org/
+D: The basis of the Latin, Greek and Cyrillic letters
+
+N: IBM Corp.
+W: https://github.com/IBM
+D: The basis of the Jawi letters

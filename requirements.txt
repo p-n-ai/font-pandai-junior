@@ -1,0 +1,6 @@
+# Python packages for tools/build_pandai_junior.py and tests/check_fonts.py.
+# Also needs the ttfautohint program (macOS: brew install ttfautohint).
+fonttools[woff,unicode]==4.69.1
+skia-pathops==0.8.0.post2   # 0.9.x crashes on macOS 26
+numpy>=2.0
+pillow>=10.0

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pandai Junior Specimen</title>
+<link rel="stylesheet" href="../web/pandai-junior.css">
+<style>
+  :root { --ink: #1d1d1f; --muted: #6b6b70; --line: #e4e4e8; --bg: #ffffff; --tint: #f6f6f8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #f2f2f4; --muted: #a0a0a8; --line: #34343a; --bg: #161618; --tint: #1f1f23; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font-family: "Pandai Junior", sans-serif; line-height: 1.4; }
+  main { max-width: 1040px; margin: 0 auto; padding: 40px 16px 80px; }
+  h1 { font-size: 56px; font-weight: 700; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 18px; margin: 0 0 40px; }
+  h2 { font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+       color: var(--muted); margin: 48px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 160px 1fr; gap: 16px; align-items: baseline;
+         padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .label { font-size: 13px; color: var(--muted); }
+  .sample { font-size: 30px; overflow-wrap: anywhere; }
+  .big { font-size: 44px; letter-spacing: .02em; overflow-wrap: anywhere; }
+  .card { background: var(--tint); border-radius: 12px; padding: 20px 24px; margin: 12px 0; }
+  .card p { margin: 0 0 6px; }
+  .note { color: var(--muted); font-size: 15px; }
+  @media (max-width: 640px) {
+    h1 { font-size: 40px; }
+    .row { grid-template-columns: 1fr; gap: 2px; }
+    .sample { font-size: 24px; }
+    .big { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pandai Junior</h1>
+  <p class="sub">Version 1.000 · Pandai Education · pandai.org</p>
+
+  <h2>Styles</h2>
+  <div id="styles"></div>
+
+  <h2>Letters for beginning readers</h2>
+  <div class="card big">a g · I l 1 · b d p q · 0 O o · 4 7 9</div>
+  <div class="card big">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</div>
+
+  <h2>Bahasa Melayu</h2>
+  <div class="card sample">
+    <p>Saya suka membaca buku cerita di perpustakaan sekolah.</p>
+    <p>Ali dan Mei Ling pergi ke pasar bersama ibu pada hari Sabtu.</p>
+    <p><em>Kucing itu tidur di bawah meja.</em> <strong>Jawapan: 24 biji epal.</strong></p>
+  </div>
+
+  <h2>Matematik</h2>
+  <div class="card sample">
+    <p>□ + 3 = 5 &nbsp; 12 × 3 = 36 &nbsp; 45 ÷ 5 = 9 &nbsp; 8 − 3 = 5</p>
+    <p>½ ¼ ¾ &nbsp; 5 ≠ 6 &nbsp; 3 &lt; 4 ≤ 5 &nbsp; √16 = 4 &nbsp; ∛27 = 3 &nbsp; π ≈ 3.142</p>
+    <p>∠ABC = 90° &nbsp; AB ⊥ CD &nbsp; AB ∥ EF &nbsp; △PQR &nbsp; 2 ℓ &nbsp; RM5.50</p>
+    <p>ξ = {1, 2, 3, 4} &nbsp; x ∈ A &nbsp; y ∉ B &nbsp; A ∪ B &nbsp; A ∩ B &nbsp; A ⊂ ξ &nbsp; y ∝ x²</p>
+  </div>
+
+  <h2>Sains</h2>
+  <div class="card sample">
+    <p>H₂O &nbsp; CO₂ &nbsp; N₂ + 3H₂ ⇌ 2NH₃ &nbsp; 37 ℃ &nbsp; 25 °C</p>
+    <p>λ = 500 nm &nbsp; Δt &nbsp; 10 Ω &nbsp; 5 µm &nbsp; η = 80%</p>
+  </div>
+
+  <h2>Jawi</h2>
+  <div class="card sample" dir="rtl" lang="ms-Arab">
+    <p>ساي سوک ممباچ بوکو چريتا د ڤرڤوستاکاٴن سکوله.</p>
+    <p>ڠ ڤ چ ݢ ڽ ۏ &nbsp; ݢاجه &nbsp; ڽاڽي &nbsp; ۏيديو &nbsp; ڤندا</p>
+    <p>بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+    <p><strong>سلامت داتڠ، ڤلاجر!</strong> &nbsp; ١٢٣ ٤٥٦</p>
+  </div>
+
+  <h2>Greek</h2>
+  <div class="card sample">
+    <p>ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ</p>
+    <p>αβγδεζηθικλμνξοπρσςτυφχψω</p>
+  </div>
+
+  <h2>Handwriting practice</h2>
+  <div class="card">
+    <p class="label">Pandai Junior Dashed</p>
+    <p class="big" style="font-family: 'Pandai Junior Dashed', 'Pandai Junior', sans-serif; margin: 4px 0 16px;">Aa Bb Cc 123 saya suka</p>
+    <p class="label">Pandai Junior Outline</p>
+    <p class="big" style="font-family: 'Pandai Junior Outline', 'Pandai Junior', sans-serif; margin: 4px 0 0;">Aa Bb Cc 123 saya suka</p>
+  </div>
+
+  <h2>Worksheet symbols</h2>
+  <div class="card big">□ ■ ☐ ☑ ✓ ✔ ✗ ✘ ★ ☆ ● ○ △</div>
+
+  <p class="note">Tamil and Chinese are not included. Use a matching font for those scripts after Pandai Junior in your font list.</p>
+</main>
+<script>
+  const styles = [
+    ["Light", 300, "normal"], ["Light Italic", 300, "italic"],
+    ["Regular", 400, "normal"], ["Italic", 400, "italic"],
+    ["Medium", 500, "normal"], ["Medium Italic", 500, "italic"],
+    ["SemiBold", 600, "normal"], ["SemiBold Italic", 600, "italic"],
+    ["Bold", 700, "normal"], ["Bold Italic", 700, "italic"],
+  ];
+  const host = document.getElementById("styles");
+  for (const [name, weight, style] of styles) {
+    const row = document.createElement("div");
+    row.className = "row";
+    const label = document.createElement("div");
+    label.className = "label";
+    label.textContent = `${name} · ${weight}`;
+    const sample = document.createElement("div");
+    sample.className = "sample";
+    sample.style.fontWeight = weight;
+    sample.style.fontStyle = style;
+    sample.textContent = "Saya suka membaca. 3 + 4 = 7";
+    row.append(label, sample);
+    host.append(row);
+  }
+</script>
+</body>
+</html>

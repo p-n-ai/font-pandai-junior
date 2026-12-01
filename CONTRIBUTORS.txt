@@ -1,0 +1,7 @@
+# This is the list of people who have contributed design or code to
+# Pandai Junior. Names are listed alphabetically.
+
+Akmal Akhpah <akmal@pandai.org>
+Azrai Zulkifli <azrai@pandai.org>
+Syakila Samsudin <syakila@pandai.org>
+Syuhaila Elias (MOE) <syuhaila.elias@moe-dl.edu.my>

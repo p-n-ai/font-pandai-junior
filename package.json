@@ -1,0 +1,79 @@
+{
+  "name": "pandai-junior",
+  "version": "1.0.0",
+  "description": "A clear, easy-to-read typeface for Malaysian school children, for Rumi (Latin) and Jawi (Arabic).",
+  "license": "OFL-1.1",
+  "author": "Pandai Education <akmal@pandai.org> (https://pandai.org)",
+  "contributors": [
+    "Akmal Akhpah <akmal@pandai.org>",
+    "Azrai Zulkifli <azrai@pandai.org>",
+    "Syakila Samsudin <syakila@pandai.org>",
+    "Syuhaila Elias <syuhaila.elias@moe-dl.edu.my>"
+  ],
+  "homepage": "https://p-n-ai.github.io/font-pandai-junior/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/p-n-ai/font-pandai-junior.git"
+  },
+  "bugs": {
+    "url": "https://github.com/p-n-ai/font-pandai-junior/issues",
+    "email": "akmal@pandai.org"
+  },
+  "keywords": [
+    "font",
+    "webfont",
+    "woff2",
+    "ofl",
+    "pandai",
+    "pandai-junior",
+    "education",
+    "school",
+    "literacy",
+    "children",
+    "kids",
+    "handwriting",
+    "beginner-readers",
+    "malaysia",
+    "malay",
+    "bahasa-melayu",
+    "rumi",
+    "jawi",
+    "arabic",
+    "latin",
+    "greek",
+    "cyrillic",
+    "sans-serif"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "web/pandai-junior-text.css",
+  "style": "web/pandai-junior-text.css",
+  "exports": {
+    ".": "./web/pandai-junior-text.css",
+    "./css": "./web/pandai-junior-text.css",
+    "./web/*": "./web/*",
+    "./OFL.txt": "./OFL.txt",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "OFL.txt",
+    "FONTLOG.txt",
+    "AUTHORS.txt",
+    "CONTRIBUTORS.txt",
+    "README.md",
+    "CHANGELOG.md",
+    "web/pandai-junior-text.css",
+    "web/PandaiJunior-Light.woff2",
+    "web/PandaiJunior-LightItalic.woff2",
+    "web/PandaiJunior-Regular.woff2",
+    "web/PandaiJunior-Italic.woff2",
+    "web/PandaiJunior-Medium.woff2",
+    "web/PandaiJunior-MediumItalic.woff2",
+    "web/PandaiJunior-SemiBold.woff2",
+    "web/PandaiJunior-SemiBoldItalic.woff2",
+    "web/PandaiJunior-Bold.woff2",
+    "web/PandaiJunior-BoldItalic.woff2"
+  ]
+}
