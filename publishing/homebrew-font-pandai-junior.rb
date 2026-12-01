@@ -1,6 +1,6 @@
 cask "font-pandai-junior" do
   version "1.0.0"
-  sha256 "TODO_SHA256"
+  sha256 "53754a8a2bef1e69dac79477483b960aa04bcdd4e3b73fe5ac22b080f6ae5cab"
 
   url "https://github.com/p-n-ai/font-pandai-junior/releases/download/v#{version}/PandaiJunior-1.000.zip"
   name "Pandai Junior"

@@ -8,7 +8,7 @@ arch=(any)
 url="https://github.com/p-n-ai/font-pandai-junior"
 license=('OFL-1.1')
 source=("https://github.com/p-n-ai/font-pandai-junior/releases/download/v${_tag}/PandaiJunior-${pkgver}.zip")
-sha256sums=('TODO_SHA256')
+sha256sums=('53754a8a2bef1e69dac79477483b960aa04bcdd4e3b73fe5ac22b080f6ae5cab')
 
 package() {
   cd "PandaiJunior-${pkgver}"
