@@ -1,14 +1,14 @@
 # Maintainer: Pandai Education <akmal@pandai.org>
 pkgname=ttf-pandai-junior
-pkgver=1.000
-_tag=1.0.0
+pkgver=1.001
+_tag=1.0.1
 pkgrel=1
 pkgdesc="Sans-serif literacy font for Malaysian school children, for Rumi and Jawi"
 arch=(any)
 url="https://github.com/p-n-ai/font-pandai-junior"
 license=('OFL-1.1')
 source=("https://github.com/p-n-ai/font-pandai-junior/releases/download/v${_tag}/PandaiJunior-${pkgver}.zip")
-sha256sums=('53754a8a2bef1e69dac79477483b960aa04bcdd4e3b73fe5ac22b080f6ae5cab')
+sha256sums=('8db2f903bcfc662bf7326e6a18c83f196567cdd438ddba684c0241aa10e759b1')
 
 package() {
   cd "PandaiJunior-${pkgver}"
