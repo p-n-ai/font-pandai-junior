@@ -2,6 +2,11 @@
 
 The full log, with the notes the licence asks for, is in [FONTLOG.txt](../FONTLOG.txt).
 
+## 1.001 (2 December 2026)
+
+- Jawi: nya (ڽ) now joins at the start and in the middle of a word, as in ڽاڽي (nyanyi), باڽق (banyak) and ڤوڽا (punya). In 1.000 it showed its isolated shape there, unjoined. In those positions it has three dots below, like پ; alone and at the end of a word it keeps three dots above.
+- The same fix for ۑ (U+06D1), which is not a Jawi letter.
+
 ## 1.000 (1 December 2026)
 
 First release.

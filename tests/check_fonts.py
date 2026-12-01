@@ -21,6 +21,8 @@ Exits with status 1 if anything fails.
 """
 
 import io
+import shutil
+import subprocess
 import sys
 import unicodedata
 from pathlib import Path
@@ -46,6 +48,14 @@ PUNCTUATION = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~¡¿«»“”‘’…•–�
 ACCENTS = "àáâãäåāăąçèéêëēėęěìíîïīñòóôõöøōùúûüūýÿ" "ÀÁÂÃÄÅĀÇÈÉÊËĒÌÍÎÏÑÒÓÔÕÖØÙÚÛÜÝßæœ"
 JAWI = ("ابتثجحخدذرزسشصضطظعغفقكلمنوهءي" "ڠڤچݢڽۏ" "ةىئؤأإآ" "،؛؟٠١٢٣٤٥٦٧٨٩"
         "ًٌٍَُِّْٰ")
+# Jawi letters that join to the letter before and the letter after.
+JAWI_JOINS_BOTH_SIDES = "بتثجحخسشصضطظعغفقكلمنهي" "ڠڤچݢڽ" "کپئ"
+# Words with ڽ at the start, in the middle and at the end, spelt as in Kamus
+# Dewan (prpm.dbp.gov.my): nyanyi, menyanyi, banyak, punya, nyamuk, bunyi,
+# minyak, kenyang, senyum, penyu, tanya, hanya. Then ڽ and ۑ between two
+# joining letters.
+JAWI_WORDS = ["ڽاڽي", "مڽاڽي", "باڽق", "ڤوڽا", "ڽاموق", "بوڽي", "ميڽق", "کڽڠ", "سڽوم", "ڤڽو",
+              "تاڽ", "هاڽ", "بڽب", "بۑب"]
 MATHS = "×÷−±=≠<>≤≥≈√∛π°%‰½¼¾²³₂₃∈∉⊂⊆∪∩∅ξ∠⊥∥△∝∞∑∫∴∵"
 SCIENCE = "℃ℓµΩΔλ⇌→←↑↓"
 GREEK = "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρσςτυφχψω"
@@ -91,8 +101,44 @@ def check_compiles(font, label):
         check(False, f"{label}: does not compile ({e})")
 
 
+def joining_forms(font):
+    """{feature: {glyph: its form}} for the features that join Arabic letters."""
+    gsub = font["GSUB"].table
+    forms = {"init": {}, "medi": {}, "fina": {}}
+    for record in gsub.FeatureList.FeatureRecord:
+        if record.FeatureTag in forms:
+            for index in record.Feature.LookupListIndex:
+                for st in gsub.LookupList.Lookup[index].SubTable:
+                    forms[record.FeatureTag].update(getattr(getattr(st, "ExtSubTable", st), "mapping", None) or {})
+    return forms
+
+
+def check_jawi_joins(font, path, label):
+    """Every Jawi letter that joins on both sides needs a start, middle and
+    end form. Without one it shows its isolated shape, unjoined, in a word."""
+    cmap, forms = font.getBestCmap(), joining_forms(font)
+    for tag, where in (("init", "start"), ("medi", "middle"), ("fina", "end")):
+        unjoined = [c for c in JAWI_JOINS_BOTH_SIDES if cmap[ord(c)] not in forms[tag]]
+        check(not unjoined, f"{label}: no form for the {where} of a word: {' '.join(unjoined)}")
+    # Nya at the start and in the middle is the same tooth as peh, dots below.
+    for tag in ("init", "medi"):
+        check(forms[tag].get(cmap[0x06BD]) == forms[tag].get(cmap[0x067E]),
+              f"{label}: {tag} form of ڽ is not the three-dots-below tooth of پ")
+    # Shape real words too, if HarfBuzz is installed.
+    if path.suffix != ".ttf" or not shutil.which("hb-shape"):
+        return
+    isolated = {cmap[ord(c)] for c in JAWI_JOINS_BOTH_SIDES + "ۑ"}
+    for word in JAWI_WORDS:
+        out = subprocess.run(["hb-shape", "--no-positions", "--no-clusters", str(path), word],
+                             capture_output=True, text=True).stdout.strip()
+        glyphs = out.strip("[]").split("|")[::-1]   # hb-shape lists right-to-left text backwards
+        # A letter may stay isolated only as the last letter, after one that does not join forward.
+        stuck = [g for g in glyphs[:-1] if g in isolated]
+        check(out and not stuck, f"{label}: {word} has unjoined letters: {' '.join(stuck) or 'not shaped'}")
+
+
 def main():
-    ttfs = sorted((ROOT / "fonts" / "ttf").glob("*.ttf"))
+    ttfs =sorted((ROOT / "fonts" / "ttf").glob("*.ttf"))
     woffs = sorted((ROOT / "web").rglob("*.woff2"))
     check(len(ttfs) == 12, f"expected 12 TTFs in fonts/ttf, found {len(ttfs)}")
     check(len(woffs) == 24, f"expected 24 WOFF2 files in web/, found {len(woffs)}")
@@ -106,6 +152,8 @@ def main():
         needs = PRACTICE_NEEDS if practice else SCHOOL
         missing = [c for c in needs if ord(c) not in cmap]
         check(not missing, f"{label}: missing {''.join(missing)}")
+        if not practice:
+            check_jawi_joins(f, path, label)
         if path.suffix == ".ttf":
             check_compiles(f, label)
             backwards = [n for n in f.getGlyphOrder() if runs_backwards(f, n)]

@@ -45,18 +45,23 @@ Building BoldItalic (from BoldItalic)
   [BoldItalic] added 50 characters
 Building LightItalic (slanted from Light)
 Adding Jawi
+  [Jawi Light] added 4 missing initial and medial forms
   [Jawi Light] rounded the stroke ends of 305 glyphs, kept 123 joins flat
   [Light] added Jawi: 1301 glyphs
   [LightItalic] added Jawi: 1301 glyphs
+  [Jawi Medium] added 4 missing initial and medial forms
   [Jawi Medium] rounded the stroke ends of 319 glyphs, kept 134 joins flat
   [Regular] added Jawi: 1296 glyphs
   [Italic] added Jawi: 1296 glyphs
+  [Jawi SemiBold] added 4 missing initial and medial forms
   [Jawi SemiBold] rounded the stroke ends of 319 glyphs, kept 134 joins flat
   [Medium] added Jawi: 1296 glyphs
   [MediumItalic] added Jawi: 1296 glyphs
+  [Jawi Bold] added 4 missing initial and medial forms
   [Jawi Bold] rounded the stroke ends of 319 glyphs, kept 134 joins flat
   [SemiBold] added Jawi: 1296 glyphs
   [SemiBoldItalic] added Jawi: 1296 glyphs
+  [Jawi Bold] added 4 missing initial and medial forms
   [Jawi Bold] rounded the stroke ends of 319 glyphs, kept 134 joins flat
   [Bold] added Jawi: 1296 glyphs (+20 per side)
   [BoldItalic] added Jawi: 1296 glyphs (+20 per side)

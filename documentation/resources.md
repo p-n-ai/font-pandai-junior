@@ -53,7 +53,7 @@ The [`web/`](../web/) folder has WOFF2 web fonts and a ready-made stylesheet:
 To load the fonts from a CDN, with nothing to download:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/p-n-ai/font-pandai-junior@v1.0.0/web/pandai-junior-text.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/p-n-ai/font-pandai-junior@v1.0.1/web/pandai-junior-text.css">
 ```
 
 To install them from npm, run `npm install pandai-junior`. The package has the ten text styles and `pandai-junior-text.css`.

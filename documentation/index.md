@@ -1,6 +1,6 @@
 # Pandai Junior documentation
 
-Version 1.000
+Version 1.001
 
 Pandai Junior is a clear, easy-to-read typeface for Malaysian school children, for both Rumi and Jawi, made by [Pandai Education](https://pandai.org). These pages explain how to install and use the fonts, what they contain, how they were made and how to build them.
 

@@ -62,7 +62,7 @@ FONTS = ROOT / "fonts"          # release TTFs (fonts/ttf/) and the TTC
 WEB = ROOT / "web"              # release web fonts (school subset; full/ has everything)
 REVIEW = ROOT / "documentation" / "review"
 
-VERSION = "1.000"
+VERSION = "1.001"
 YEAR = 2026
 FAMILY = "Pandai Junior"
 PS_FAMILY = "PandaiJunior"
@@ -1412,6 +1412,38 @@ def embolden(font, units, join=MJOIN):
         font["hmtx"][n] = (font["hmtx"][n][0], ng.xMin)
 
 
+# Letters IBM's font draws only alone and at the end of a word, so at the
+# start or in the middle of a word they showed their isolated shape, unjoined.
+# There they are a tooth with three dots below, the same shape as peh (پ),
+# so they borrow peh's forms: nya (ڽ), whose dots move below the line when
+# another letter follows (Unicode joining group NYA), and ۑ.
+JAWI_BORROWED_FORMS = {0x06BD: 0x067E, 0x06D1: 0x067E}
+
+
+def add_missing_joins(font):
+    """Give the letters in JAWI_BORROWED_FORMS the initial and medial forms
+    of the letter they borrow from. Returns the number of forms added."""
+    cmap = font.getBestCmap()
+    gsub = font["GSUB"].table
+    added = set()
+    for record in gsub.FeatureList.FeatureRecord:
+        if record.FeatureTag not in ("init", "medi"):
+            continue
+        for index in record.Feature.LookupListIndex:
+            for st in gsub.LookupList.Lookup[index].SubTable:
+                mapping = getattr(getattr(st, "ExtSubTable", st), "mapping", None)
+                if mapping is None:
+                    continue
+                for letter, donor in JAWI_BORROWED_FORMS.items():
+                    if cmap[donor] in mapping and cmap[letter] not in mapping:
+                        mapping[cmap[letter]] = mapping[cmap[donor]]
+                        added.add((record.FeatureTag, letter))
+    wanted = {(tag, letter) for tag in ("init", "medi") for letter in JAWI_BORROWED_FORMS}
+    if added != wanted:
+        raise SystemExit(f"Jawi: could not add joining forms for {sorted(wanted - added)}")
+    return len(added)
+
+
 def prepare_jawi(jawi_style, extra, work):
     """Arabic-script scaled, given round stroke ends and
     (for Bold) thickened, ready to merge."""
@@ -1430,6 +1462,8 @@ def prepare_jawi(jawi_style, extra, work):
     s = subset.Subsetter(opts)
     s.populate(unicodes=subset.parse_unicodes(ARABIC_UNICODES))
     s.subset(f)
+    forms = add_missing_joins(f)
+    log(f"  [Jawi {jawi_style}] added {forms} missing initial and medial forms")
     step = work / f"jawi-{jawi_style}-subset.ttf"
     f.save(step)
     # Give every Jawi glyph its own name so nothing clashes with Pandai's.

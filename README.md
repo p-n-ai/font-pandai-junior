@@ -4,7 +4,7 @@
 
 Pandai Junior is a clear, easy-to-read typeface for Malaysian school children, for both Rumi and Jawi, made by [Pandai Education](https://pandai.org). Its letter shapes are chosen for beginning readers, and it has the maths, science and worksheet symbols used in school, the Jawi letters, and two handwriting-practice fonts for tracing.
 
-**Version 1.000** · 10 styles, Light to Bold, each with an italic · Pandai Junior Dashed and Pandai Junior Outline for handwriting practice · Rumi, Jawi, Greek and Cyrillic · [SIL Open Font License 1.1](OFL.txt)
+**Version 1.001** · 10 styles, Light to Bold, each with an italic · Pandai Junior Dashed and Pandai Junior Outline for handwriting practice · Rumi, Jawi, Greek and Cyrillic · [SIL Open Font License 1.1](OFL.txt)
 
 ## [See Pandai Junior in action →](https://p-n-ai.github.io/font-pandai-junior/documentation/review/)
 
@@ -30,7 +30,7 @@ To get the fonts, web fonts and documentation in one download, get the ZIP from 
 **Web, from jsDelivr, with nothing to install:**
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/p-n-ai/font-pandai-junior@v1.0.0/web/pandai-junior-text.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/p-n-ai/font-pandai-junior@v1.0.1/web/pandai-junior-text.css">
 <style>
   body { font-family: "Pandai Junior", sans-serif; }
 </style>
@@ -49,8 +49,8 @@ import "pandai-junior/web/pandai-junior-text.css";
 The npm package is also on the jsDelivr and unpkg CDNs:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pandai-junior@1.0.0/web/pandai-junior-text.css">
-<link rel="stylesheet" href="https://unpkg.com/pandai-junior@1.0.0/web/pandai-junior-text.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pandai-junior@1.0.1/web/pandai-junior-text.css">
+<link rel="stylesheet" href="https://unpkg.com/pandai-junior@1.0.1/web/pandai-junior-text.css">
 ```
 
 `pandai-junior-text.css` has the ten text styles. The npm package has only these; the two practice fonts and the complete fonts in `web/full/` are in this repository and the release ZIP.
