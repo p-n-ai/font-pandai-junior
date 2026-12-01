@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Rejects commit messages that credit an AI tool. See AGENTS.md.
+exec "$(git rev-parse --show-toplevel)/scripts/check-ai-attribution.sh" --message-file "$1"
